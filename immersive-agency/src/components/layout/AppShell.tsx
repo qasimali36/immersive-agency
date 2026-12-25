@@ -3,6 +3,7 @@
 import { PageTransitionProvider } from "@/components/motion/PageTransition";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import { CursorFollower } from "@/components/motion/CursorFollower";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { usePathname } from "next/navigation";
@@ -15,6 +16,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <PageTransitionProvider>
+      <CursorFollower />
       <SmoothScroll />
       <ScrollProgress />
       {!isAdmin && <Header />}

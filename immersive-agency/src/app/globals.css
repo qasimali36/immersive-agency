@@ -645,6 +645,16 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 .lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
 
+[data-cursor-follower] {
+  opacity: 0;
+  transition: opacity 180ms ease;
+  will-change: transform;
+}
+
+[data-cursor-follower][data-visible="true"] {
+  opacity: 1;
+}
+
 /* Focus visible */
 :focus-visible {
   outline: 2px solid var(--accent);

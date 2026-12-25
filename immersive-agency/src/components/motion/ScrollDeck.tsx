@@ -394,7 +394,7 @@ export function ScrollDeck({
 
   if (reduce) {
     return (
-      <section id={id} style={{ background }} className={`relative overflow-hidden text-[#F4F2EC] ${className}`}>
+      <section id={id} style={{ background }} className={`relative overflow-clip text-[#F4F2EC] ${className}`}>
         <div className="pb-10 pt-[clamp(64px,8vw,120px)]">{header}</div>
         <div className="container-shell pb-[clamp(64px,8vw,120px)]">
           <div className="space-y-5">
@@ -410,13 +410,13 @@ export function ScrollDeck({
   }
 
   return (
-    <section id={id} style={{ background }} className={`relative overflow-hidden text-[#F4F2EC] ${className}`}>
+    <section id={id} style={{ background }} className={`relative overflow-clip text-[#F4F2EC] ${className}`}>
       <div className="relative pb-8 pt-[clamp(64px,8vw,120px)]">{header}</div>
 
       <div
         ref={trackRef}
         className="relative"
-        style={{ height: `${Math.max(360, items.length * stepVh)}vh` }}
+        style={{ height: `${items.length * stepVh}vh` }}
         data-sticky-scroll
       >
         <div className="sticky top-0 h-[100svh] overflow-hidden">
