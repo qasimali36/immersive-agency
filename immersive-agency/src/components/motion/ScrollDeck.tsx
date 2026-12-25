@@ -1,11 +1,11 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   motion,
   useMotionValueEvent,
+  useMotionValue,
   useReducedMotion,
-  useScroll,
   useTransform,
   type MotionValue,
 } from "framer-motion";
@@ -322,7 +322,37 @@ export function ScrollDeck({
   const trackRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
+  const scrollYProgress = useMotionValue(0);
+
+  useEffect(() => {
+    if (reduce) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const track = trackRef.current;
+      if (!track) return;
+
+      const trackTop = track.getBoundingClientRect().top + window.scrollY;
+      const distance = Math.max(1, track.offsetHeight - window.innerHeight);
+      const progress = (window.scrollY - trackTop) / distance;
+      scrollYProgress.set(Math.max(0, Math.min(1, progress)));
+    };
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [reduce, scrollYProgress]);
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     if (reduce) return;
