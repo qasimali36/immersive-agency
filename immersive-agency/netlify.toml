@@ -1,0 +1,5 @@
+[build]
+  command = "npm run build"
+  # Relative to the base directory (immersive-agency). Without this, Netlify
+  # publishes the project root and the Next.js runtime fails the build.
+  publish = ".next"
