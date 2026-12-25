@@ -1,6 +1,10 @@
 ﻿import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
+  basePath: "/immersive-agency",
+  assetPrefix: "/immersive-agency",
+  trailingSlash: true,
   turbopack: {
     rules: {
       "*.css": {

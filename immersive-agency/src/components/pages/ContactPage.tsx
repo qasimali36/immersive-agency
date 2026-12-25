@@ -14,7 +14,7 @@ const faqs = [
   { q: "What should I prepare for the consultation?", a: "A clear goal, any relevant links (website, ads account, etc.), and a sense of your timeline and budget range. We'll handle the rest." },
 ];
 
-export function ContactPage({ sourceService }: { sourceService?: string }) {
+export function ContactPage({ sourceService }: { sourceService?: string } = {}) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   return (
     <main className="bg-[#07090E] text-[#F4F2EC]">

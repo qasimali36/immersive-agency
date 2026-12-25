@@ -3,6 +3,8 @@ import { company } from "@/config/company";
 import { services } from "@/config/services";
 import { caseStudies } from "@/content/case-studies";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = company.seo.siteUrl;
   const now = new Date();
